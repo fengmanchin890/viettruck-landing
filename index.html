@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ViệtTruck — Kết nối vận tải. Giao hàng dễ dàng.</title>
+<meta name="description" content="ViệtTruck kết nối chủ hàng và tài xế: đăng đơn, nhận hàng, theo dõi chuyến trên cùng một nền tảng. Vietnam freight marketplace.">
+<!-- Hosts: edit website/site-config.js (and republish) when you buy a custom domain. See docs/CUSTOM_DOMAIN.md -->
+<link rel="canonical" id="meta-canonical" href="https://fengmanchin890.github.io/viettruck-landing/">
+<meta property="og:title" content="ViệtTruck — Kết nối vận tải. Giao hàng dễ dàng.">
+<meta property="og:description" content="Chủ hàng đăng đơn, tài xế nhận hàng, theo dõi chuyến trên cùng một nền tảng.">
+<meta property="og:image" id="meta-og-image" content="https://fengmanchin890.github.io/viettruck-landing/assets/hero.jpg">
+<meta property="og:url" id="meta-og-url" content="https://fengmanchin890.github.io/viettruck-landing/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ViệtTruck — Kết nối vận tải. Giao hàng dễ dàng.">
+<meta name="twitter:description" content="Chủ hàng đăng đơn, tài xế nhận hàng, theo dõi chuyến trên cùng một nền tảng.">
+<meta name="twitter:image" id="meta-twitter-image" content="https://fengmanchin890.github.io/viettruck-landing/assets/hero.jpg">
+<link rel="icon" type="image/png" href="./assets/favicon.png">
+<link rel="apple-touch-icon" href="./assets/favicon.png">
+<!-- Analytics: bật khi đã tạo site trên Plausible (https://plausible.io) -->
+<!-- <script defer data-domain="fengmanchin890.github.io/viettruck-landing" src="https://plausible.io/js/script.js"></script> -->
+<script src="./site-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#0061FF;--secondary:#4D89FF;--accent:#FF6B00;--success:#00C851;
+  --bg:#F5F7FA;--bg2:#E9EEF6;--text:#1A1A1A;--text2:#666666;--line:#D8DFEA;--black:#000;
+  --display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1118;--bg2:#121A26;--text:#F2F5FA;--text2:#A3AEBF;--line:#243044}}
+:root[data-theme="dark"]{--bg:#0C1118;--bg2:#121A26;--text:#F2F5FA;--text2:#A3AEBF;--line:#243044}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.brand b{font-weight:800;color:#fff}.brand i{font-style:normal;font-weight:800;color:var(--primary)}
+.brand{font-family:var(--display)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:10px;font:600 16px var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px) scale(.98)}
+.btn:focus-visible,summary:focus-visible,.tab:focus-visible,nav a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-p{background:var(--primary);color:#fff}.btn-p:hover{background:var(--secondary)}
+.btn-o{border-color:rgba(255,255,255,.7);color:#fff}.btn-o:hover{background:rgba(255,255,255,.12)}
+.btn-a{background:var(--accent);color:#111}
+
+/* nav */
+header.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(#000a,#0000);transition:background .3s}
+header.top.solid{background:#000}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.top .brand{font-size:26px;text-decoration:none}
+.top nav{display:flex;gap:26px}
+.top nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;opacity:.9}
+.top nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.top .btn{padding:10px 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:#000;color:#fff;overflow:hidden;isolation:isolate}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2;
+  background-image:var(--hero-photo,none);background-size:cover;background-position:center}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000d 0%,#0007 45%,#0000 80%),linear-gradient(0deg,#000a,#0000 40%)}
+.hero .wrap{width:100%;padding-top:96px;padding-bottom:72px}
+.hero .brand{font-size:clamp(64px,13vw,168px);font-weight:800;line-height:.9;display:block;letter-spacing:-.04em;margin-bottom:22px}
+.hero .brand span{display:inline-block;opacity:0;transform:translateY(40px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero .brand span+span{animation-delay:.18s}
+.hero h1{font-size:clamp(26px,4vw,46px);max-width:15em;opacity:0;animation:rise .8s .45s forwards}
+.hero p{max-width:30em;font-size:19px;color:#e4e9f2;margin:16px 0 30px;opacity:0;animation:rise .8s .6s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:rise .8s .75s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.truck{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-26px)}}
+
+/* sections */
+section{padding:104px 0}
+.sec h2{font-size:clamp(32px,5vw,54px);max-width:14em}
+.sec .sub{color:var(--text2);max-width:36em;margin:14px 0 0;font-size:18px}
+.fade{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.fade.in{opacity:1;transform:none}
+.eyebrow{font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:14px;display:block}
+
+/* how */
+.how{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.tabs{display:inline-flex;margin:32px 0 40px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tab{border:0;background:none;font:600 16px var(--body);color:var(--text2);padding:11px 22px;border-radius:9px;cursor:pointer;transition:background .2s,color .2s}
+.tab[aria-selected="true"]{background:var(--primary);color:#fff}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--primary);padding-top:20px}
+.steps li::before{content:"0" counter(s);font:800 44px var(--display);color:var(--accent);display:block;margin-bottom:6px}
+.steps h3{font-size:24px;margin-bottom:8px}.steps p{margin:0;color:var(--text2)}
+[hidden]{display:none!important}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:0 64px;margin-top:48px}
+.feat{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
+.feat svg{width:36px;height:36px;stroke:var(--primary);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:22px;margin-bottom:4px}.feat p{margin:0;color:var(--text2)}
+
+/* trust */
+.trust{background:#000;color:#fff;position:relative;overflow:hidden}
+.trust::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 90% 0,#0061FF55,transparent 60%),repeating-linear-gradient(115deg,#ffffff08 0 2px,transparent 2px 22px)}
+.trust .wrap{position:relative}.trust .sub{color:#b9c4d6}
+.trust ul{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.trust li{border-left:3px solid var(--success);padding-left:18px}
+.trust li strong{display:block;font:700 21px var(--display);margin-bottom:6px}
+.trust li span{color:#b9c4d6}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.plan{padding:34px 28px;display:flex;flex-direction:column}
+.plan+.plan{border-left:1px solid var(--line)}
+.plan.pro{background:var(--primary);color:#fff}
+.plan h3{font-size:22px}.price{font:800 40px var(--display);margin:14px 0 2px}.price small{font:500 15px var(--body);opacity:.75}
+.plan ul{list-style:none;padding:0;margin:18px 0 26px;flex:1}
+.plan li{padding:7px 0 7px 26px;position:relative;font-size:16px}
+.plan li::before{content:"";position:absolute;left:2px;top:15px;width:10px;height:6px;border:solid var(--success);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.plan.pro li::before{border-color:#fff}
+.plan .btn{justify-content:center}
+.plan:not(.pro) .btn{border-color:var(--primary);color:var(--primary)}
+.plan:not(.pro) .btn:hover{background:var(--primary);color:#fff}
+.plan.pro .btn{background:#fff;color:var(--primary)}
+
+/* faq */
+.faq{max-width:760px;margin-top:40px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font:700 20px var(--display);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:28px;color:var(--primary);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:var(--text2)}
+
+/* final */
+.final{background:linear-gradient(135deg,#000 0%,#001a4d 60%,var(--primary) 130%);color:#fff;text-align:center}
+.final h2{font-size:clamp(34px,6vw,64px);margin:0 auto 18px}
+.final p{color:#cfd8e8;margin:0 auto 30px;max-width:30em}
+.final .cta{justify-content:center;opacity:1;animation:none}
+.role-note{margin:18px auto 0;max-width:28em;padding:14px 18px;border:1px solid rgba(255,255,255,.25);border-radius:12px;color:#e4e9f2;font-size:16px;display:none}
+.role-note.show{display:block}
+.share{background:var(--bg)}
+.share-grid{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:center;margin-top:40px}
+.share-grid img{width:220px;height:220px;background:#fff;border-radius:16px;padding:12px;border:1px solid var(--line)}
+.share-grid p{margin:0 0 14px;color:var(--text2)}
+.share-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn-z{border-color:var(--primary);color:var(--primary)}.btn-z:hover{background:var(--primary);color:#fff}
+.btn-muted{opacity:.55;pointer-events:none;cursor:not-allowed}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.85);font-weight:500;padding:12px 18px;font-size:14px}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.desktop-only{display:inline-flex}
+.mobile-dl-hint{display:none;margin:0 auto 18px;max-width:28em;padding:12px 16px;border-radius:12px;background:rgba(255,107,0,.18);border:1px solid rgba(255,107,0,.45);color:#ffe8d6;font-size:15px}
+body.is-mobile .desktop-only{display:none!important}
+body.is-mobile .mobile-dl-hint{display:block}
+body.is-mobile #tai-app{box-shadow:inset 0 0 0 2px rgba(255,107,0,.55)}
+footer{background:#000;color:#9aa6b8;padding:44px 0 36px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+footer .brand{font-size:24px}footer a{margin-right:20px;text-decoration:none}footer a:hover{color:#fff}
+
+@media(max-width:860px){
+  .top nav{display:none}
+  .steps,.trust ul,.plans,.feats,.share-grid{grid-template-columns:1fr}
+  .share-grid{justify-items:center;text-align:center}
+  .share-actions{justify-content:center}
+  .plan+.plan{border-left:0;border-top:1px solid var(--line)}
+  section{padding:72px 0}
+  .hero::after{background:linear-gradient(0deg,#000e 0%,#0008 55%,#0004 100%)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero .brand span,.hero h1,.hero p,.cta,.fade{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="ViệtTruck"><b>Việt</b><i>Truck</i></a>
+    <nav aria-label="Chính">
+      <a href="#chu-hang">Chủ hàng</a><a href="#tai-xe">Tài xế</a><a href="#tinh-nang">Tính năng</a><a href="#gia">Giá</a><a href="#ho-tro">Hỗ trợ</a>
+    </nav>
+    <a class="btn btn-p" href="#tai-app" id="nav-download">Tải App</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="scene" style="--hero-photo:url('./assets/hero.jpg')" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#06163a"/><stop offset=".78" stop-color="#7a3a14"/><stop offset="1" stop-color="#FF6B00"/>
+        </linearGradient>
+        <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1f2a"/><stop offset="1" stop-color="#05070a"/></linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <path d="M0 560 Q200 470 420 540 T820 520 T1240 545 T1600 500 V600 H0Z" fill="#0a1220"/>
+      <path d="M0 585 Q300 520 600 575 T1200 570 T1600 545 V620 H0Z" fill="#060b14"/>
+      <path d="M0 600 H1600 V900 H0Z" fill="url(#road)"/>
+      <path d="M700 600 L900 600 L1500 900 L100 900Z" fill="#0c1018"/>
+      <g stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-dasharray="40 46">
+        <path d="M800 604 L800 900" stroke-dasharray="26 30"/>
+      </g>
+      <g class="truck">
+        <rect x="900" y="470" width="470" height="210" rx="8" fill="#0061FF"/>
+        <rect x="900" y="470" width="470" height="14" fill="#4D89FF"/>
+        <path d="M1380 520 H1470 Q1500 520 1515 560 L1530 640 V680 H1380Z" fill="#111722"/>
+        <path d="M1395 535 H1462 Q1480 538 1490 575 H1395Z" fill="#4D89FF" fill-opacity=".6"/>
+        <rect x="880" y="680" width="660" height="22" fill="#05070a"/>
+        <circle cx="990" cy="706" r="40" fill="#000"/><circle cx="1090" cy="706" r="40" fill="#000"/><circle cx="1450" cy="706" r="40" fill="#000"/>
+        <circle cx="990" cy="706" r="16" fill="#333"/><circle cx="1090" cy="706" r="16" fill="#333"/><circle cx="1450" cy="706" r="16" fill="#333"/>
+        <rect x="1520" y="630" width="14" height="22" fill="#FF6B00"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <span class="brand"><span><b>Việt</b></span><span><i>Truck</i></span></span>
+    <h1>Kết nối vận tải. Giao hàng dễ dàng.</h1>
+    <p>Chủ hàng đăng đơn, tài xế nhận hàng, cả hai theo dõi chuyến trên cùng một nền tảng.</p>
+    <div class="cta">
+      <a class="btn btn-a js-primary-download" href="https://zalo.me/viettruck" target="_blank" rel="noopener" data-download="primary">Tải App — Nhắn APK (Zalo)</a>
+      <a class="btn btn-o" href="#tai-app" data-role="driver">Tôi là tài xế</a>
+      <a class="btn btn-o" href="#tai-app" data-role="shipper">Tôi là chủ hàng</a>
+      <a class="btn btn-ghost desktop-only js-app-web" href="https://fengmanchin890.github.io/viettruck-app-web/" target="_blank" rel="noopener" data-web-trial>Chủ hàng xem thử</a>
+    </div>
+  </div>
+</section>
+
+<section class="how sec" id="chu-hang">
+  <div class="wrap">
+    <div class="fade">
+      <span class="eyebrow">Cách hoạt động</span>
+      <h2>Ba bước. Xong một chuyến.</h2>
+      <p class="sub">Chọn vai trò của bạn để xem quy trình.</p>
+    </div>
+    <div class="tabs fade" role="tablist" id="tai-xe" aria-label="Vai trò">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-shipper" id="t-shipper">Chủ hàng</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-driver" id="t-driver" tabindex="-1">Tài xế</button>
+    </div>
+    <ol class="steps fade" id="p-shipper" role="tabpanel" aria-labelledby="t-shipper">
+      <li><h3>Đăng đơn</h3><p>Nhập điểm lấy hàng, điểm giao, loại hàng và giá.</p></li>
+      <li><h3>Chọn tài xế</h3><p>Nhận phản hồi từ tài xế phù hợp, nhắn tin và chốt trong app.</p></li>
+      <li><h3>Theo dõi chuyến</h3><p>Xem tiến độ trên bản đồ cho đến khi hàng tới nơi.</p></li>
+    </ol>
+    <ol class="steps" id="p-driver" role="tabpanel" aria-labelledby="t-driver" hidden>
+      <li><h3>Tìm đơn phù hợp</h3><p>Xem đơn theo tuyến đường và lịch chạy của bạn.</p></li>
+      <li><h3>Nhận đơn</h3><p>Nhận đơn, trao đổi với chủ hàng ngay trong app.</p></li>
+      <li><h3>Chạy và nhận tiền</h3><p>Hoàn thành chuyến, nhận cước, xây hồ sơ uy tín.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="tinh-nang">
+  <div class="wrap">
+    <div class="fade">
+      <span class="eyebrow">Tính năng</span>
+      <h2>Làm việc nhanh. Làm việc rõ ràng.</h2>
+      <p class="sub">Những thứ chủ hàng và tài xế dùng mỗi ngày.</p>
+    </div>
+    <div class="feats">
+      <div class="feat fade"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg><div><h3>Đăng đơn dễ dàng</h3><p>Điểm đi, điểm đến, loại hàng, giá. Vài chạm là xong.</p></div></div>
+      <div class="feat fade"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 11l6-4M9 13l6 4"/></svg><div><h3>Ghép đơn thông minh</h3><p>Chủ hàng VIP mời tài xế phù hợp nhất với đơn hàng.</p></div></div>
+      <div class="feat fade"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><h3>Theo dõi GPS</h3><p>Biết xe đang ở đâu và chuyến hàng đang đến đâu.</p></div></div>
+      <div class="feat fade"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg><div><h3>Tài xế được xác minh</h3><p>Kiểm tra CCCD, GPLX và cà vẹt để tăng độ tin cậy.</p></div></div>
+      <div class="feat fade"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><div><h3>Nhắn tin trong app</h3><p>Hỏi giá, thương lượng, chốt chuyến. Không cần app khác.</p></div></div>
+      <div class="feat fade"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg><div><h3>Ví và thanh toán</h3><p>Hỗ trợ MoMo, VNPay. Cước tiền mặt, phí nền tảng trừ qua ví.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust sec">
+  <div class="wrap">
+    <div class="fade">
+      <span class="eyebrow" style="color:var(--secondary)">Tin cậy</span>
+      <h2>Biết rõ người cùng làm việc.</h2>
+      <p class="sub">Hồ sơ rõ ràng giúp mỗi chuyến hàng yên tâm hơn.</p>
+    </div>
+    <ul>
+      <li class="fade"><strong>Tài xế xác minh</strong><span>Giấy tờ được kiểm tra trước khi nhận đơn.</span></li>
+      <li class="fade"><strong>Hồ sơ được khóa</strong><span>Thông tin đã xác minh không thể tự ý thay đổi.</span></li>
+      <li class="fade"><strong>CSKH hỗ trợ</strong><span>Có đội ngũ hỗ trợ khi bạn cần.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="gia">
+  <div class="wrap">
+    <div class="fade">
+      <span class="eyebrow">Giá</span>
+      <h2>Giá đơn giản. Chọn gói bạn cần.</h2>
+      <p class="sub">Bắt đầu miễn phí. Nâng cấp khi cần thêm.</p>
+    </div>
+    <div class="plans fade">
+      <div class="plan"><h3>Cơ bản</h3><div class="price">Miễn phí</div>
+        <ul><li>Đăng ký và tạo hồ sơ</li><li>Dùng các tính năng cơ bản</li></ul>
+        <a class="btn" href="#tai-app">Bắt đầu</a></div>
+      <div class="plan"><h3>Trả theo lượt</h3><div class="price">69.000₫</div>
+        <ul><li>Chỉ trả khi bạn dùng</li><li>Không cam kết hàng tháng</li></ul>
+        <a class="btn" href="#tai-app">Chọn gói</a></div>
+      <div class="plan pro"><h3>Pro</h3><div class="price">279.000₫ <small>/ tháng</small></div>
+        <ul><li>Đăng đơn không giới hạn</li><li>Ghép đơn nâng cao</li><li>Theo dõi realtime</li><li>Ưu tiên thông báo</li><li>CSKH VIP</li></ul>
+        <a class="btn" href="#tai-app">Nâng cấp Pro</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="ho-tro">
+  <div class="wrap">
+    <div class="fade">
+      <span class="eyebrow">Hỗ trợ</span>
+      <h2>Câu hỏi thường gặp.</h2>
+      <p class="sub">Cần thêm? Trung tâm trợ giúp có video hướng dẫn tiếng Việt.</p>
+    </div>
+    <div class="faq fade">
+      <details><summary>Làm sao để đăng đơn hàng?</summary><p>Mở app, nhập điểm lấy hàng, điểm giao, loại hàng và giá, rồi đăng. Tài xế phù hợp sẽ thấy đơn của bạn.</p></details>
+      <details><summary>Phí 15% ví nền tảng là gì?</summary><p>Với đơn trả cước tiền mặt, tài xế nhận tiền trực tiếp từ chủ hàng. Phí nền tảng 15% được trừ qua ví trong app.</p></details>
+      <details><summary>Cần giấy tờ gì để xác minh?</summary><p>Tài xế cần CCCD, giấy phép lái xe (GPLX) và cà vẹt xe. Hồ sơ đã xác minh sẽ được khóa để tăng độ tin cậy.</p></details>
+      <details><summary>Gói Pro khác gì bản miễn phí?</summary><p>Pro có đăng đơn không giới hạn, ghép đơn nâng cao, theo dõi realtime, ưu tiên thông báo và CSKH VIP. Giá 279.000₫ mỗi tháng.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="share sec" id="chia-se">
+  <div class="wrap">
+    <div class="fade">
+      <span class="eyebrow">Chia sẻ</span>
+      <h2>Quét mã. Mở trang ViệtTruck.</h2>
+      <p class="sub">In QR trên danh thiếp, xe hoặc kho hàng — khách quét là vào trang này.</p>
+    </div>
+    <div class="share-grid fade">
+      <img src="./assets/qr.png" width="220" height="220" alt="Mã QR trang ViệtTruck">
+      <div>
+        <p>Liên kết công khai:<br><a id="share-landing-link" href="https://fengmanchin890.github.io/viettruck-landing/">fengmanchin890.github.io/viettruck-landing</a></p>
+        <div class="share-actions">
+          <a class="btn btn-z js-zalo" href="https://zalo.me/viettruck" target="_blank" rel="noopener">Chat Zalo CSKH</a>
+          <a class="btn btn-z" id="support-email" href="mailto:fengmanchin890@gmail.com">Email hỗ trợ</a>
+          <button type="button" class="btn btn-z" id="copy-link">Sao chép liên kết</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final sec" id="tai-app">
+  <div class="wrap fade">
+    <h2>Chuyến tiếp theo bắt đầu từ đây.</h2>
+    <p class="mobile-dl-hint">Bạn đang trên điện thoại — tải App để nhận đơn, GPS và nộp giấy tờ. Web chỉ dành cho chủ hàng xem thử trên máy tính.</p>
+    <p id="cta-default">Tải ViệtTruck trên App. Mở Zalo và nhắn <strong>Nhắn APK</strong> để nhận link cài đặt. Google Play sẽ cập nhật sau.</p>
+    <p class="role-note" id="note-shipper">Bạn chọn <strong>Chủ hàng</strong>: cài App để đăng đơn + theo dõi chuyến. Trên máy tính có thể «Chủ hàng xem thử» trước.</p>
+    <p class="role-note" id="note-driver">Bạn chọn <strong>Tài xế</strong>: bắt buộc dùng App (GPS / CCCD / GPLX / cavet). Web không phải lối vào chính.</p>
+    <div class="cta">
+      <a class="btn btn-a js-primary-download" href="https://zalo.me/viettruck" target="_blank" rel="noopener" data-download="primary">Tải App — Nhắn APK (Zalo)</a>
+      <a class="btn btn-o" href="https://zalo.me/viettruck" target="_blank" rel="noopener" id="zalo-cskh">Zalo CSKH</a>
+      <a class="btn btn-ghost desktop-only js-app-web" href="https://fengmanchin890.github.io/viettruck-app-web/" target="_blank" rel="noopener" data-web-trial>Chủ hàng xem thử</a>
+      <a class="btn btn-o btn-muted" href="#" aria-disabled="true" tabindex="-1">iOS — sắp có</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><b>Việt</b><i>Truck</i></span>
+    <div>
+      <a class="js-zalo" href="https://zalo.me/viettruck" target="_blank" rel="noopener">Zalo CSKH</a>
+      <a id="footer-email" href="mailto:fengmanchin890@gmail.com">Email</a>
+      <a href="./privacy.html">Chính sách bảo mật</a>
+      <a href="./terms.html">Điều khoản</a>
+    </div>
+    <span>© 2026 ViệtTruck. Bảo lưu mọi quyền.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cfg=window.VIETTRUCK_SITE||{};
+  function slash(u){u=String(u||'').trim();if(!u)return'';return u.slice(-1)==='/'?u:u+'/'}
+  var SITE=slash(cfg.landingUrl||'https://fengmanchin890.github.io/viettruck-landing/');
+  /**
+   * Download config from site-config.js
+   * Priority: Play → direct APK → Zalo «Nhắn APK».
+   */
+  var DOWNLOAD={
+    playStoreUrl:cfg.playStoreUrl||'',
+    apkDirectUrl:cfg.apkDirectUrl||'',
+    zaloUrl:cfg.zaloUrl||'https://zalo.me/viettruck',
+    zaloHint:cfg.zaloHint||'Nhắn APK',
+    appWebUrl:slash(cfg.appWebUrl||'https://fengmanchin890.github.io/viettruck-app-web/')
+  };
+  function primaryHref(){
+    if(DOWNLOAD.playStoreUrl) return DOWNLOAD.playStoreUrl;
+    if(DOWNLOAD.apkDirectUrl) return DOWNLOAD.apkDirectUrl;
+    return DOWNLOAD.zaloUrl;
+  }
+  function primaryLabel(){
+    if(DOWNLOAD.playStoreUrl) return 'Tải trên Google Play';
+    if(DOWNLOAD.apkDirectUrl) return 'Tải APK Android';
+    return 'Tải App — '+DOWNLOAD.zaloHint+' (Zalo)';
+  }
+  function primaryHelp(){
+    if(DOWNLOAD.playStoreUrl) return 'Tải ViệtTruck trên Google Play. iOS sẽ cập nhật sau.';
+    if(DOWNLOAD.apkDirectUrl) return 'Tải APK Android. Cần hỗ trợ? Chat Zalo CSKH. Google Play sẽ cập nhật sau.';
+    return 'Tải ViệtTruck trên App. Mở Zalo và nhắn <strong>'+DOWNLOAD.zaloHint+'</strong> để nhận link cài đặt. Google Play sẽ cập nhật sau.';
+  }
+  function applyHostLinks(){
+    document.querySelectorAll('.js-app-web').forEach(function(a){a.href=DOWNLOAD.appWebUrl});
+    document.querySelectorAll('.js-zalo').forEach(function(a){a.href=DOWNLOAD.zaloUrl});
+    var share=document.getElementById('share-landing-link');
+    if(share){
+      share.href=SITE;
+      try{share.textContent=new URL(SITE).host+new URL(SITE).pathname.replace(/\/$/,'')}catch(e){share.textContent=SITE}
+    }
+    var email=cfg.contactEmail||'fengmanchin890@gmail.com';
+    ['support-email','footer-email'].forEach(function(id){
+      var el=document.getElementById(id); if(el) el.href='mailto:'+email;
+    });
+    // Sync share/OG tags when site-config host changes (crawlers that execute JS)
+    var hero=SITE+'assets/hero.jpg';
+    var c=document.getElementById('meta-canonical'); if(c) c.setAttribute('href',SITE);
+    var ou=document.getElementById('meta-og-url'); if(ou) ou.setAttribute('content',SITE);
+    var oi=document.getElementById('meta-og-image'); if(oi) oi.setAttribute('content',hero);
+    var ti=document.getElementById('meta-twitter-image'); if(ti) ti.setAttribute('content',hero);
+  }
+  function applyDownloadCtas(){
+    var href=primaryHref();
+    var label=primaryLabel();
+    document.querySelectorAll('.js-primary-download').forEach(function(a){
+      a.href=href; a.textContent=label;
+      if(DOWNLOAD.playStoreUrl||DOWNLOAD.apkDirectUrl) a.removeAttribute('data-zalo-only');
+    });
+    var def=document.getElementById('cta-default');
+    if(def && !def.dataset.roleLocked) def.innerHTML=primaryHelp();
+    var nav=document.getElementById('nav-download');
+    if(nav){
+      if(DOWNLOAD.playStoreUrl||DOWNLOAD.apkDirectUrl){ nav.href=href; nav.target='_blank'; nav.rel='noopener'; }
+      else { nav.href='#tai-app'; nav.removeAttribute('target'); }
+    }
+    var zaloBtn=document.getElementById('zalo-cskh');
+    if(zaloBtn){
+      zaloBtn.href=DOWNLOAD.zaloUrl;
+      zaloBtn.textContent=(DOWNLOAD.playStoreUrl||DOWNLOAD.apkDirectUrl)?'Zalo CSKH':'Zalo — '+DOWNLOAD.zaloHint;
+    }
+  }
+  applyHostLinks();
+  applyDownloadCtas();
+
+  var isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)|| (matchMedia && matchMedia('(max-width:860px)').matches);
+  if(isMobile) document.body.classList.add('is-mobile');
+
+  var h=document.getElementById('top');
+  function s(){h.classList.toggle('solid',window.scrollY>40)}
+  s();addEventListener('scroll',s,{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.fade').forEach(function(el){io.observe(el)});
+
+  var tabs=document.querySelectorAll('.tab');
+  function pick(t){
+    tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+      var p=document.getElementById(b.getAttribute('aria-controls'));p.hidden=!on;if(on)p.classList.add('in')});
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){pick(b)});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];pick(n);n.focus()}
+    });
+  });
+  document.querySelectorAll('a[href="#tai-xe"]').forEach(function(a){a.addEventListener('click',function(){pick(tabs[1])})});
+  document.querySelectorAll('a[href="#chu-hang"]').forEach(function(a){a.addEventListener('click',function(){pick(tabs[0])})});
+
+  function showRole(role){
+    var ship=document.getElementById('note-shipper');
+    var drv=document.getElementById('note-driver');
+    var def=document.getElementById('cta-default');
+    ship.classList.toggle('show',role==='shipper');
+    drv.classList.toggle('show',role==='driver');
+    if(def){
+      def.dataset.roleLocked=role?'1':'';
+      def.style.display=role?'none':'block';
+      if(!role) def.innerHTML=primaryHelp();
+    }
+    if(role==='shipper') pick(tabs[0]);
+    if(role==='driver') pick(tabs[1]);
+    // Drivers never get web trial emphasis
+    document.querySelectorAll('[data-web-trial]').forEach(function(a){
+      if(role==='driver') a.style.display='none';
+      else if(!isMobile) a.style.display='';
+    });
+  }
+  document.querySelectorAll('[data-role]').forEach(function(a){
+    a.addEventListener('click',function(){showRole(a.getAttribute('data-role'))});
+  });
+  var q=new URLSearchParams(location.search).get('role');
+  if(q==='shipper'||q==='driver') showRole(q);
+
+  // Mobile / QR: land on download section (unless user already picked another hash)
+  function scrollToDownload(){
+    var el=document.getElementById('tai-app');
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  var hash=(location.hash||'').toLowerCase();
+  var deepOther=hash && hash!=='#tai-app' && hash!=='#';
+  if(isMobile && !deepOther){
+    setTimeout(scrollToDownload, 350);
+  }
+  // ?download=1 or ?apk=1 forces download section (QR can use this)
+  if(/[?&](download|apk)=1/i.test(location.search)){
+    setTimeout(scrollToDownload, 200);
+  }
+
+  var copyBtn=document.getElementById('copy-link');
+  if(copyBtn){
+    copyBtn.addEventListener('click',function(){
+      function ok(){copyBtn.textContent='Đã sao chép';setTimeout(function(){copyBtn.textContent='Sao chép liên kết'},1600)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(SITE).then(ok).catch(function(){})}
+      else{
+        var t=document.createElement('textarea');t.value=SITE;document.body.appendChild(t);t.select();
+        try{document.execCommand('copy');ok()}catch(e){}
+        document.body.removeChild(t);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
